@@ -136,17 +136,10 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      - name: Decode android signing key
-        run: echo ${{ secrets.SIGNING_KEY }} | base64 -d > keystore.jks
-      - name: Build android universal platform
-        run: ./gradlew assembleRelease
-        env:
-          KEYSTORE_PATH: "../../keystore.jks"
-          KEYSTORE_PASS: ${{ secrets.KEY_STORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      - name: Build android universal platform (debug)
+        run: ./gradlew assembleDebug
       - name: Rename android universal artifact
-        run: mv example/android/build/outputs/apk/release/*.apk Miuix-android-universal-apk.apk
+        run: mv example/android/build/outputs/apk/debug/*.apk Miuix-android-universal-apk.apk
         shell: bash
       - name: Upload Miuix android universal artifact
         uses: actions/upload-artifact@v7
